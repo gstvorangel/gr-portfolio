@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G-Dragon | GR Portfolio</title>
+  <script>
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-reveal-motion");
+    }
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="project-template-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="pageContainer header-inner">
+      <a class="logo" href="../index.html" aria-label="Gustavo Rangel home">Gustavo Rangel</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="../work.html">work</a></li>
+          <li><a href="#lab">lab</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <section class="project-hero" aria-label="Project hero video">
+      <div class="project-hero-media">
+        <video
+          class="project-hero-video"
+          src="https://res.cloudinary.com/domcxta32/video/upload/f_auto,q_auto/v1772506508/hover_o6dn2o"
+          poster="../assets/posters/gdragon-tour.webp"
+          muted
+          playsinline
+          loop
+          preload="metadata"
+          autoplay
+        ></video>
+      </div>
+    </section>
+
+    <section class="project-intro" aria-labelledby="project-title">
+      <div class="pageContainer">
+        <div class="project-intro-inner reveal-block" data-reveal>
+          <h1 id="project-title" class="project-title">G-Dragon</h1>
+          <p class="project-subtitle">Ubermensch World Tour</p>
+
+          <div class="project-overview">
+            <p class="project-eyebrow">Overview</p>
+            <p class="project-description">
+              A motion system shaped for arena scale, combining portrait-led imagery, luminous color transitions, and show-ready looping content. The visual direction balances intimacy and spectacle, creating assets that can hold emotional detail in close-up while remaining bold, legible, and reliable across large-format live screens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-media-grid pageContainer" aria-labelledby="project-media-heading">
+      <div class="reveal-block" data-reveal>
+        <h2 id="project-media-heading" class="project-eyebrow">Selected Frames</h2>
+      </div>
+
+      <!--
+        Manual art direction:
+        Combine a width class (`full`, `two-third`, `half`, `third`) with an aspect class
+        (`cinematic`, `landscape`, `portrait`, `square`, `tall`) on each `.project-media`.
+        Add `start-*` to shift an item across the 12-column desktop grid and `offset-down`
+        to drop an item lower without changing the reading order.
+      -->
+      <!--
+        Example edits:
+        - Make an item larger: `class="project-media full cinematic"`
+        - Make it narrower: `class="project-media third square"`
+        - Reposition it: `class="project-media third tall start-9 offset-down"`
+      -->
+      <div class="project-media-layout" data-reveal-group>
+        <figure class="project-media full cinematic" data-reveal-tile>
+          <video
+            src="https://res.cloudinary.com/domcxta32/video/upload/f_auto,q_auto/v1772506508/hover_o6dn2o"
+            poster="../assets/posters/gdragon-tour.webp"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            autoplay
+          ></video>
+        </figure>
+
+        <figure class="project-media half portrait" data-reveal-tile>
+          <img
+            src="../assets/posters/gdragon-tour.webp"
+            alt="Portrait artwork from the G-Dragon Ubermensch World Tour visual system."
+          >
+        </figure>
+
+        <figure class="project-media half landscape" data-reveal-tile>
+          <img
+            src="../assets/posters/gdragon-tour.webp"
+            alt="Wide crop of the G-Dragon visual artwork adapted for stage screens."
+            loading="lazy"
+          >
+        </figure>
+
+        <figure class="project-media two-third landscape start-1" data-reveal-tile>
+          <video
+            src="https://res.cloudinary.com/domcxta32/video/upload/f_auto,q_auto/v1772506508/hover_o6dn2o"
+            poster="../assets/posters/gdragon-tour.webp"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            autoplay
+          ></video>
+        </figure>
+
+        <figure class="project-media third tall start-9 offset-down" data-reveal-tile>
+          <img
+            src="../assets/posters/gdragon-tour.webp"
+            alt="Tall crop of the G-Dragon portrait treatment."
+            loading="lazy"
+          >
+        </figure>
+
+        <figure class="project-media wide landscape start-3" data-reveal-tile>
+          <img
+            src="../assets/posters/gdragon-tour.webp"
+            alt="Expanded composition derived from the G-Dragon tour artwork."
+            loading="lazy"
+          >
+        </figure>
+
+        <figure class="project-media third square start-9 align-top" data-reveal-tile>
+          <img
+            src="../assets/posters/gdragon-tour.webp"
+            alt="Square crop highlighting texture and color from the G-Dragon artwork."
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <nav class="project-navigation" aria-label="Project navigation">
+      <div class="pageContainer project-navigation-inner">
+        <a class="project-nav-link" href="invalides.html">
+          <span class="project-nav-meta">&larr; Previous Project</span>
+          <p class="project-nav-title">Invalides</p>
+        </a>
+
+        <a class="project-nav-link project-nav-link--next" href="billie-eilish.html">
+          <span class="project-nav-meta">Next Project &rarr;</span>
+          <p class="project-nav-title">Billie Eilish</p>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="pageContainer">
+      <div class="footer-inner">
+        <div class="footer-contact">
+          <h2>Let&rsquo;s collaborate</h2>
+          <a href="mailto:gstvorangel@gmail.com">gstvorangel<span class="glyph-fallback">@</span>gmail.com</a>
+        </div>
+        <ul id="lab" class="social-list" aria-label="Social links">
+          <li><a href="https://x.com/gstvorangel" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="../assets/ui/icons/x.svg" alt="" aria-hidden="true"></a></li>
+          <li><a href="https://www.tiktok.com/@gstvorangel" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="../assets/ui/icons/tiktok.svg" alt="" aria-hidden="true"></a></li>
+          <li><a href="https://instagram.com/diewalkure" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="../assets/ui/icons/instagram.svg" alt="" aria-hidden="true"></a></li>
+          <li><a href="https://www.youtube.com/@gustavo.rangel" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="../assets/ui/icons/youtube.svg" alt="" aria-hidden="true"></a></li>
+          <li><a href="https://www.linkedin.com/in/gustavo-perez-rangel/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="../assets/ui/icons/linkedin.svg" alt="" aria-hidden="true"></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis/dist/lenis.min.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

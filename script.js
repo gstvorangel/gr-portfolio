@@ -1,18 +1,33 @@
 const MOBILE_VIDEO_SELECTOR = ".tileVideo";
+const PROJECT_MEDIA_IMAGE_SELECTOR = ".project-media img";
 const MOBILE_AUTOPLAY_THRESHOLD = 0.6;
 const LENIS_LERP = 0.1;
-const REVEAL_THRESHOLD = 0.2;
+const REVEAL_THRESHOLD = 0.01;
 const REVEAL_STAGGER_MS = 80;
+const REVEAL_ROOT_MARGIN = "0px 0px 14% 0px";
+const INITIAL_REVEAL_OFFSET_PX = 120;
+const INITIAL_MEDIA_LOAD_OFFSET_PX = 180;
+const WORK_PAGE_PRIORITY_TILE_COUNT = 8;
 
-(() => {
+const onDocumentReady = (callback) => {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", callback, { once: true });
+    return;
+  }
+
+  callback();
+};
+
+onDocumentReady(() => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const revealBlocks = Array.from(document.querySelectorAll("[data-reveal]"));
   const revealGroups = Array.from(document.querySelectorAll("[data-reveal-group]"));
+  const revealTiles = revealGroups.flatMap((group) => Array.from(group.querySelectorAll("[data-reveal-tile]")));
 
   if (
     prefersReducedMotion.matches ||
     typeof window.IntersectionObserver !== "function" ||
-    (revealBlocks.length === 0 && revealGroups.length === 0)
+    (revealBlocks.length === 0 && revealTiles.length === 0)
   ) {
     document.documentElement.classList.remove("has-reveal-motion");
     return;
@@ -20,37 +35,134 @@ const REVEAL_STAGGER_MS = 80;
 
   revealGroups.forEach((group) => {
     const tiles = Array.from(group.querySelectorAll("[data-reveal-tile]"));
+    const isWorkGrid = group.classList.contains("project-grid--work");
 
     tiles.forEach((tile, index) => {
-      tile.style.setProperty("--reveal-delay", `${(index * REVEAL_STAGGER_MS) / 1000}s`);
+      const staggerIndex = isWorkGrid && index < WORK_PAGE_PRIORITY_TILE_COUNT ? 0 : index;
+      tile.style.setProperty("--reveal-delay", `${(staggerIndex * REVEAL_STAGGER_MS) / 1000}s`);
     });
   });
+
+  const revealElement = (element) => {
+    element.classList.add("is-revealed");
+  };
+
+  const isWithinInitialRevealRange = (element) => {
+    const rect = element.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    return rect.top <= viewportHeight + INITIAL_REVEAL_OFFSET_PX && rect.bottom >= -INITIAL_REVEAL_OFFSET_PX;
+  };
 
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
 
-        const { target } = entry;
-
-        if (target.hasAttribute("data-reveal-group")) {
-          const tiles = target.querySelectorAll("[data-reveal-tile]");
-          tiles.forEach((tile) => tile.classList.add("is-revealed"));
-        } else {
-          target.classList.add("is-revealed");
-        }
-
-        observer.unobserve(target);
+        revealElement(entry.target);
+        observer.unobserve(entry.target);
       });
     },
     {
       threshold: REVEAL_THRESHOLD,
+      rootMargin: REVEAL_ROOT_MARGIN,
     }
   );
 
-  revealBlocks.forEach((block) => revealObserver.observe(block));
-  revealGroups.forEach((group) => revealObserver.observe(group));
-})();
+  const observedElements = [...revealBlocks, ...revealTiles];
+  const syncInitiallyVisibleElements = () => {
+    observedElements.forEach((element) => {
+      if (element.classList.contains("is-revealed")) return;
+
+      if (isWithinInitialRevealRange(element)) {
+        revealElement(element);
+        revealObserver.unobserve(element);
+        return;
+      }
+
+      revealObserver.observe(element);
+    });
+  };
+
+  syncInitiallyVisibleElements();
+  window.addEventListener("load", syncInitiallyVisibleElements, { once: true });
+});
+
+onDocumentReady(() => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const projectMediaImages = Array.from(document.querySelectorAll(PROJECT_MEDIA_IMAGE_SELECTOR));
+
+  if (projectMediaImages.length === 0 || prefersReducedMotion.matches) return;
+
+  const markMediaReady = (image) => {
+    const mediaFigure = image.closest(".project-media");
+    if (!mediaFigure || mediaFigure.classList.contains("is-media-ready")) return;
+
+    window.requestAnimationFrame(() => {
+      mediaFigure.classList.add("is-media-ready");
+    });
+  };
+
+  const decodeImageIfPossible = (image) => {
+    if (typeof image.decode !== "function") {
+      markMediaReady(image);
+      return;
+    }
+
+    image.decode().catch(() => {}).finally(() => {
+      markMediaReady(image);
+    });
+  };
+
+  const isNearInitialViewport = (element) => {
+    const rect = element.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    return rect.top <= viewportHeight + INITIAL_MEDIA_LOAD_OFFSET_PX && rect.bottom >= -INITIAL_MEDIA_LOAD_OFFSET_PX;
+  };
+
+  document.documentElement.classList.add("has-project-media-fade");
+
+  projectMediaImages.forEach((image) => {
+    const mediaFigure = image.closest(".project-media");
+
+    if (mediaFigure && isNearInitialViewport(mediaFigure) && image.loading === "lazy") {
+      image.loading = "eager";
+      image.fetchPriority = "high";
+    }
+
+    if (image.complete) {
+      if (image.naturalWidth > 0) {
+        decodeImageIfPossible(image);
+      } else {
+        markMediaReady(image);
+      }
+      return;
+    }
+
+    image.addEventListener("load", () => decodeImageIfPossible(image), { once: true });
+    image.addEventListener("error", () => markMediaReady(image), { once: true });
+  });
+
+  window.addEventListener(
+    "load",
+    () => {
+      projectMediaImages.forEach((image) => {
+        const mediaFigure = image.closest(".project-media");
+        if (!mediaFigure || mediaFigure.classList.contains("is-media-ready")) return;
+
+        if (image.complete) {
+          if (image.naturalWidth > 0) {
+            decodeImageIfPossible(image);
+          } else {
+            markMediaReady(image);
+          }
+        }
+      });
+    },
+    { once: true }
+  );
+});
 
 (() => {
   if (typeof window === "undefined" || typeof window.Lenis !== "function") return;
